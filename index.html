@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discretely — Discrete Math, the fun way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- mobile header -->
+<header class="mobile-header">
+  <button class="mh-btn" id="mobileMenuBtn" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+  </button>
+  <span class="mh-title">Discretely</span>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="logo" href="#" data-nav="learn">
+      <span class="logo-mark" aria-hidden="true">∴</span>
+      <span class="logo-text">discretely</span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <div class="nav-foot">
+      <button class="nav-item" id="resetBtn" type="button">
+        <span class="nav-ico">↺</span><span>Reset progress</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="feed" id="feed"></div>
+    <aside class="rail" id="rail"></aside>
+  </main>
+</div>
+
+<div id="overlay"></div>
+<div id="modal"></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
