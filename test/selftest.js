@@ -4,7 +4,7 @@
    correct, that an obviously wrong answer grades as incorrect, and — most
    importantly — that nothing sent to the browser contains an answer key. */
 
-const { BANK, POINTS, grade, publicView } = require('../api/_lib/grade');
+const { BANK, POINTS, grade, publicView, norm } = require('../api/_lib/grade');
 
 let fail = 0;
 const bad = (id, msg) => { console.error('  FAIL ' + id + ': ' + msg); fail++; };
@@ -68,6 +68,8 @@ BANK.forEach(p => {
 
   /* junk must never grade as correct */
   [null, undefined, '', [], {}, 'true', 0, 1].forEach(junk => {
+    /* 0 and 1 are legitimate answers to some counting questions */
+    if (p.t === 'input' && p.a.some(x => norm(x) === norm(junk))) return;
     if (grade(p, junk) === true) bad(p.id, 'junk answer accepted: ' + JSON.stringify(junk));
   });
 
@@ -76,8 +78,21 @@ BANK.forEach(p => {
   const blob = JSON.stringify(pub);
   if ('a' in pub)     bad(p.id, 'publicView leaks the answer key');
   if ('why' in pub)   bad(p.id, 'publicView leaks the explanation');
-  if (p.t === 'input' && p.a.some(x => blob.indexOf(x) >= 0 && String(x).length > 1))
-    bad(p.id, 'publicView leaks an accepted answer string');
+  /* Does an accepted answer appear as a standalone token in what the player
+     sees? Substring matching alone is useless here — "10" sits inside "1000",
+     and the id "r-auto-15" contains "15" — so match on word boundaries and skip
+     the id, which is metadata rather than something the player reads. */
+  if (p.t === 'input'){
+    const visible = [pub.q, pub.hint, (pub.opts || []).join(' '), (pub.bank || []).join(' ')]
+      .filter(Boolean).join(' ');
+    p.a.forEach(acc => {
+      const token = String(acc);
+      if (token.length < 2) return;
+      const esc = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp('(^|[^\\w^])' + esc + '($|[^\\w])').test(visible))
+        bad(p.id, 'accepted answer "' + token + '" appears verbatim in the prompt');
+    });
+  }
   if (!pub.points)    bad(p.id, 'publicView has no point value');
 
   /* the shipped order must not itself be the answer: check that the correct mc

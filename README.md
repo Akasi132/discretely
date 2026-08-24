@@ -75,6 +75,7 @@ leaderboard.
 - **One attempt per problem, right or wrong.** The explanation is shown either
   way, so a retry-after-reading would be free points. A unique index on
   `(user, problem)` refuses the second attempt.
+- **200 problems**, 20 per week, worth 5,610 points in total.
 - **Points:** easy 10, medium 25, hard 50. Tiers at 250 / 750 / 1500 / 3000 /
   5000: Bronze → Silver → Gold → Sapphire → Ruby → Diamond. Total points never
   reset; the weekly board does, every Monday.
@@ -211,6 +212,12 @@ Lessons, in Chrome at desktop width: all six challenge types render and grade,
 the green/red bar, heart loss, keyboard shortcuts, results screen, quest toast,
 out-of-hearts modal, mistake practice earning a heart back, and the
 quests / shop / leaderboard pages. No console errors.
+
+Ranked bank: 200 problems, 20 per unit (41 easy / 110 medium / 49 hard). The
+self-test confirms each one grades its own key as correct, rejects a wrong answer
+and junk input, and does not reveal its answer through the payload — including
+through ordering, and including an answer sitting verbatim in its own prompt. The
+leak check itself was verified by planting a deliberate leak and watching it fail.
 
 Ranked, against `test/devserver.js`: sign-in state, problem fetch with keys
 stripped, a correct hard answer awarding 50 XP with the score updating live, the
