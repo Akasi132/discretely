@@ -1,0 +1,13 @@
+{
+  "name": "discretely",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Duolingo-style discrete math course with a server-graded ranked practice mode",
+  "scripts": {
+    "test": "node test/selftest.js"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.0.2",
+    "mongodb": "^7.6.0"
+  }
+}

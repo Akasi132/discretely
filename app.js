@@ -132,6 +132,7 @@ function openModal(opts){
 /* ============================== chrome ============================== */
 const NAV = [
   { id:'learn',       label:'Learn',       ico:'🏠' },
+  { id:'practice',    label:'Practice',    ico:'⚔️' },
   { id:'leaderboard', label:'Leaderboard', ico:'🛡️' },
   { id:'quests',      label:'Quests',      ico:'🎯' },
   { id:'shop',        label:'Shop',        ico:'🛍️' }
@@ -390,6 +391,9 @@ function render(){
   if (route === 'learn') viewLearn(feed);
   else if (route === 'quests') viewQuests(feed);
   else if (route === 'shop') viewShop(feed);
+  else if (route === 'practice') viewPractice(feed);
+  /* the server-backed board replaces the demo one once ranked is configured */
+  else if (RANKED.enabled) viewRankedLeaderboard(feed);
   else viewLeaderboard(feed);
 
   const strip = progressStrip();
@@ -867,3 +871,4 @@ function showResults(){
 
 /* ============================== boot ============================== */
 render();
+rankedInit();          // asks the server whether ranked play is available
