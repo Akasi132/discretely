@@ -1,4 +1,4 @@
-/* Ranked practice — the only part of Discretely that talks to a server.
+/* Ranked practice - the only part of Discretely that talks to a server.
 
    Lessons stay entirely local: no account, no network, localStorage only.
    Here, answers are graded server-side against keys the browser never sees, and
@@ -66,7 +66,7 @@ async function mountGoogleButton(host){
       theme:'outline', size:'large', shape:'pill', text:'signin_with', width: 260
     });
   } catch {
-    host.innerHTML = '<p class="hint">Google sign-in could not load — an extension or ' +
+    host.innerHTML = '<p class="hint">Google sign-in could not load - an extension or ' +
       'network policy may be blocking accounts.google.com.</p>';
   }
 }
@@ -85,7 +85,7 @@ async function api(path, opts){
   if (RANKED.credential) o.headers.Authorization = 'Bearer ' + RANKED.credential;
   if (o.body){ o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.body); }
   const r = await fetch(path, o);
-  if (r.status === 401){ rankedSignOut(); toast('Session expired — sign in again'); return null; }
+  if (r.status === 401){ rankedSignOut(); toast('Session expired - sign in again'); return null; }
   if (!r.ok) throw new Error('request failed: ' + r.status);
   return r.json();
 }
@@ -152,7 +152,7 @@ function renderRankedProblem(feed){
     });
     zone.appendChild(grid);
     ready = () => chosen.size > 0;
-    /* text, not index — the server shuffles the options per request */
+    /* text, not index - the server shuffles the options per request */
     getAnswer = () => p.t === 'mc' ? Array.from(chosen)[0] : Array.from(chosen);
     lock = () => nodes.forEach(n => n.classList.add('lock'));
   }
@@ -274,8 +274,8 @@ function renderRankedProblem(feed){
       verdict.innerHTML =
         '<div class="v-ico">' + (out.correct ? '✅' : '❌') + '</div>' +
         '<div><h4>' + (out.correct
-          ? (out.firstAttempt ? '+' + out.awarded + ' XP' : 'Correct — already counted')
-          : (out.firstAttempt ? 'Correct solution — no points this time'
+          ? (out.firstAttempt ? '+' + out.awarded + ' XP' : 'Correct - already counted')
+          : (out.firstAttempt ? 'Correct solution - no points this time'
                               : 'Correct solution:')) + '</h4><p>' + out.why + '</p></div>';
 
       if (RANKED.me){
@@ -308,8 +308,8 @@ function viewPractice(feed){
   const head = el('div','page-head');
   head.innerHTML =
     '<div class="art">⚔️</div><h1>Ranked Practice</h1>' +
-    '<p>Harder problems, graded on the server. Easy 10 XP · Medium 25 · Hard 50 — ' +
-    'each problem pays out once.</p>';
+    '<p>Harder problems, graded on the server. Easy pays 10 XP, medium 25, hard 50. ' +
+    'Each problem pays out once.</p>';
   feed.appendChild(head);
 
   if (!RANKED.ready){ feed.appendChild(el('p','hint','Loading…')); return; }
@@ -320,7 +320,7 @@ function viewPractice(feed){
       '<h3 style="margin:0 0 .5rem">Ranked is not configured on this deployment</h3>' +
       '<p style="font-weight:700;color:var(--text-dim);font-size:.95rem">' +
       'The server needs <code>GOOGLE_CLIENT_ID</code> and <code>MONGODB_URI</code> ' +
-      'set as environment variables. Lessons work without either — they never ' +
+      'set as environment variables. Lessons work without either - they never ' +
       'touch the network.</p>';
     feed.appendChild(box);
     return;
@@ -383,7 +383,7 @@ async function viewRankedLeaderboard(feed){
   const head = el('div','page-head');
   head.innerHTML =
     '<div class="art">🛡️</div><h1>Leaderboard</h1>' +
-    '<p>Ranked practice only — lesson XP stays on your device.</p>';
+    '<p>Ranked practice only - lesson XP stays on your device.</p>';
   feed.appendChild(head);
 
   const toggle = el('div');

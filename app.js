@@ -1,4 +1,4 @@
-/* Discretely — Duolingo-style app logic for the discrete math course.
+/* Discretely - Duolingo-style app logic for the discrete math course.
    Plain JS, no build step, no deps. State in localStorage. */
 
 const KEY = 'discretely.v2';
@@ -89,14 +89,14 @@ const ICON = {
 
 const MASCOT =
 '<svg class="mascot" viewBox="0 0 120 140" aria-hidden="true">' +
-  '<ellipse cx="60" cy="128" rx="30" ry="6" fill="#000" opacity=".08"/>' +
-  '<path d="M60 12c26 0 44 20 44 48s-18 58-44 58S16 88 16 60 34 12 60 12z" fill="#58cc02"/>' +
-  '<path d="M60 26c18 0 30 14 30 34s-12 40-30 40-30-20-30-40 12-34 30-34z" fill="#89e219"/>' +
+  '<ellipse cx="60" cy="128" rx="30" ry="6" fill="#151309" opacity=".18"/>' +
+  '<path d="M60 12c26 0 44 20 44 48s-18 58-44 58S16 88 16 60 34 12 60 12z" fill="#2FA84F" stroke="#151309" stroke-width="4"/>' +
+  '<path d="M60 26c18 0 30 14 30 34s-12 40-30 40-30-20-30-40 12-34 30-34z" fill="#7BD196" stroke="#151309" stroke-width="3"/>' +
   '<circle cx="45" cy="56" r="14" fill="#fff"/><circle cx="75" cy="56" r="14" fill="#fff"/>' +
-  '<circle cx="47" cy="57" r="6" fill="#4b4b4b"/><circle cx="73" cy="57" r="6" fill="#4b4b4b"/>' +
+  '<circle cx="47" cy="57" r="6" fill="#151309"/><circle cx="73" cy="57" r="6" fill="#151309"/>' +
   '<circle cx="49" cy="55" r="2" fill="#fff"/><circle cx="75" cy="55" r="2" fill="#fff"/>' +
-  '<path d="M60 68l-9 7 9 7 9-7z" fill="#ffc800"/>' +
-  '<path d="M30 96l-8 16 14-5zM90 96l8 16-14-5z" fill="#ffc800"/>' +
+  '<path d="M60 68l-9 7 9 7 9-7z" fill="#EFA81C" stroke="#151309" stroke-width="2.5"/>' +
+  '<path d="M30 96l-8 16 14-5zM90 96l8 16-14-5z" fill="#EFA81C" stroke="#151309" stroke-width="2.5"/>' +
 '</svg>';
 
 function toast(msg){
@@ -300,7 +300,7 @@ function viewQuests(feed){
 /* ============================== shop page ============================== */
 function refillHearts(){
   if (state.hearts >= MAX_HEARTS) return toast('Your hearts are already full');
-  if (state.points < REFILL_COST) return toast('Not enough XP — you need ' + REFILL_COST);
+  if (state.points < REFILL_COST) return toast('Not enough XP - you need ' + REFILL_COST);
   state.points -= REFILL_COST;
   state.hearts = MAX_HEARTS;
   save(); render();
@@ -328,7 +328,7 @@ function viewShop(feed){
       desc:state.mistakes.length
         ? state.mistakes.length + ' question' + (state.mistakes.length === 1 ? '' : 's') +
           ' waiting. A round back earns a heart and never costs one.'
-        : 'Nothing to practice yet — miss a question and it lands here.',
+        : 'Nothing to practice yet - miss a question and it lands here.',
       label:'Free', cls:'btn-gold', disabled:state.mistakes.length === 0,
       onClick(){ startLesson('__practice'); } },
     { ico:'♾️', title:'Unlimited hearts', desc:'Part of Super in the real thing. Not wired up here.',
@@ -350,10 +350,10 @@ function viewShop(feed){
 
 /* ============================== leaderboard page ============================== */
 const PEERS = [
-  { n:'Priya',  xp:820, c:'#ff9600' }, { n:'Marcus', xp:640, c:'#1cb0f6' },
-  { n:'Yuki',   xp:515, c:'#ce82ff' }, { n:'Sam',    xp:430, c:'#58cc02' },
-  { n:'Dana',   xp:310, c:'#ff4b4b' }, { n:'Leo',    xp:225, c:'#00cd9c' },
-  { n:'Ines',   xp:140, c:'#8a5cf6' }, { n:'Omar',   xp:75,  c:'#ffc800' }
+  { n:'Priya',  xp:823, c:"#EE6B2D" }, { n:'Marcus', xp:641, c:"#2B44FF" },
+  { n:'Yuki',   xp:517, c:"#7B5CE6" }, { n:'Sam',    xp:428, c:"#2FA84F" },
+  { n:'Dana',   xp:306, c:"#E23B2E" }, { n:'Leo',    xp:221, c:"#0F8F80" },
+  { n:'Ines',   xp:137, c:"#B02878" }, { n:'Omar',   xp:74,  c:"#EFA81C" }
 ];
 
 function viewLeaderboard(feed){
@@ -363,7 +363,7 @@ function viewLeaderboard(feed){
     '<p>Top 3 advance to the next league.</p>';
   feed.appendChild(head);
 
-  const rows = PEERS.concat([{ n:'You', xp:state.points, c:'#1cb0f6', me:true }])
+  const rows = PEERS.concat([{ n:'You', xp:state.points, c:"#2B44FF", me:true }])
     .sort((a, b) => b.xp - a.xp);
   rows.forEach((r, i) => {
     const row = el('div','lb-row' + (r.me ? ' me' : ''));
@@ -374,7 +374,7 @@ function viewLeaderboard(feed){
       '<div class="lb-xp">' + r.xp + ' XP</div>';
     feed.appendChild(row);
   });
-  const note = el('p','hint','Everyone but you is demo data — this build has no server or accounts.');
+  const note = el('p','hint','Everyone but you is demo data - this build has no server or accounts.');
   note.style.textAlign = 'center';
   feed.appendChild(note);
 }
@@ -722,7 +722,7 @@ function renderChallenge(player, body, ex){
       });
       if (!ok){
         zone.appendChild(el('div','hint','<b>Correct pairs:</b><br>' +
-          ex.pairs.map(p => stripTags(p[0]) + ' — ' + stripTags(p[1])).join('<br>')));
+          ex.pairs.map(p => stripTags(p[0]) + ' - ' + stripTags(p[1])).join('<br>')));
       }
     };
   }
